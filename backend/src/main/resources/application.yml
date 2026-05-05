@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: url-shortener
+
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/urlshortener}
+      auto-index-creation: true
+
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      ssl:
+        enabled: ${REDIS_SSL:false}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 5
+          min-idle: 1
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  default-expiry-minutes: ${DEFAULT_EXPIRY_MINUTES:1440}
+
+cache:
+  url:
+    ttl-minutes: ${CACHE_TTL_MINUTES:60}
+
+ratelimit:
+  enabled: ${RATELIMIT_ENABLED:true}
+  create:
+    max-requests: ${RATELIMIT_CREATE_MAX:10}
+  redirect:
+    max-requests: ${RATELIMIT_REDIRECT_MAX:100}
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+
+logging:
+  level:
+    root: INFO
+    com.urlshortener: ${LOG_LEVEL:INFO}
+    org.springframework.data.mongodb: WARN
+    org.springframework.data.redis: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized

@@ -1,0 +1,32 @@
+# Maven Wrapper - Not ignored, needed for Docker builds
+# .mvn/
+# mvnw
+# mvnw.cmd
+
+# Build outputs
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.env.local
